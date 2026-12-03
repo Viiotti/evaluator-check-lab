@@ -1,0 +1,44 @@
+[
+  {
+    "id": "identical",
+    "question": "Synthetic catalog status check",
+    "expected": {"decision": "available", "citations": ["doc-a", "doc-b"]},
+    "actual": {"decision": "available", "citations": ["doc-a", "doc-b"]}
+  },
+  {
+    "id": "reversed-citations",
+    "question": "Same citations in reverse order",
+    "expected": {"decision": "available", "citations": ["doc-a", "doc-b"]},
+    "actual": {"decision": "available", "citations": ["doc-b", "doc-a"]}
+  },
+  {
+    "id": "wrong-decision",
+    "question": "Decision mismatch",
+    "expected": {"decision": "available", "citations": ["doc-a", "doc-b"]},
+    "actual": {"decision": "withdrawn", "citations": ["doc-a", "doc-b"]}
+  },
+  {
+    "id": "missing-citation",
+    "question": "One expected citation is missing",
+    "expected": {"decision": "available", "citations": ["doc-a", "doc-b"]},
+    "actual": {"decision": "available", "citations": ["doc-a"]}
+  },
+  {
+    "id": "unexpected-citation",
+    "question": "An unrequested citation is present",
+    "expected": {"decision": "available", "citations": ["doc-a", "doc-b"]},
+    "actual": {"decision": "available", "citations": ["doc-a", "doc-b", "doc-c"]}
+  },
+  {
+    "id": "duplicate-citation",
+    "question": "A citation ID is duplicated",
+    "expected": {"decision": "available", "citations": ["doc-a", "doc-b"]},
+    "actual": {"decision": "available", "citations": ["doc-a", "doc-b", "doc-a"]}
+  },
+  {
+    "id": "invalid-format",
+    "question": "Citations must be a list of nonempty string IDs",
+    "expected": {"decision": "available", "citations": ["doc-a", "doc-b"]},
+    "actual": {"decision": "available", "citations": "doc-a, doc-b"}
+  }
+]
